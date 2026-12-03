@@ -1,0 +1,22 @@
+@host = http://localhost:5141
+
+### Create a short link with a random code
+POST {{host}}/api/links
+Content-Type: application/json
+
+{ "url": "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis" }
+
+### Create a short link with a custom alias that expires in 7 days
+POST {{host}}/api/links
+Content-Type: application/json
+
+{ "url": "https://github.com/ekremozenn", "alias": "ekrem", "expiresInDays": 7 }
+
+### Follow it (302 redirect)
+GET {{host}}/ekrem
+
+### Stats
+GET {{host}}/api/links/ekrem
+
+### Delete
+DELETE {{host}}/api/links/ekrem
